@@ -2,7 +2,8 @@
 // Full Detailed Git Lesson 11 — Rewriting History (amend, rebase -i, reset, dangers)
 // Pure JSX + Tailwind
 
-import LessonUI from "../../components/LessonUI.jsx";
+import LessonUI from "../../components/lessons/LessonUI.jsx";
+
 
 export default function Lesson11() {
   return (

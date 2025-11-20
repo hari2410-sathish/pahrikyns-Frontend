@@ -1,7 +1,19 @@
-import React, { useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
-import { Box, Container, Paper, Typography, Button, RadioGroup, FormControlLabel, Radio } from '@mui/material'
-import { useProgress } from '../contexts/ProgressContext'
+// src/pages/lessons/MockTest.jsx
+import React, { useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
+import {
+  Box,
+  Container,
+  Paper,
+  Typography,
+  Button,
+  RadioGroup,
+  FormControlLabel,
+  Radio
+} from "@mui/material";
+
+import { useProgress } from "../../contexts/ProgressContext";
+
 
 // This is a demo mock-test with generated simple questions. Replace with real questions from DB.
 function makeQuestions(){

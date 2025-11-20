@@ -15,7 +15,9 @@ import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VideoCameraFrontIcon from "@mui/icons-material/VideoCameraFront";
 
 import { useParams, useNavigate } from "react-router-dom";
-import { useNotify } from "../../components/NotificationProvider";
+
+// 🔥 FIXED
+import { useNotifications } from "../../contexts/NotificationContext";
 
 export default function AddLesson() {
   const { courseId } = useParams();

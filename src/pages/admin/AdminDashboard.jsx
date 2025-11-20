@@ -9,24 +9,23 @@ import {
   Stack,
   Chip,
   IconButton,
-  Menu,
-  MenuItem,
-  TextField,
+  TextField
 } from "@mui/material";
+
 import RefreshIcon from "@mui/icons-material/Refresh";
 import DownloadIcon from "@mui/icons-material/Download";
 import { motion } from "framer-motion";
 
-import {
-  StatCard,
-  ChartCard,
-  RealTimeChart,
-  MiniLine,
-  MiniBar,
-  PieMini,
-} from "../../components/Analytics";
+// 🔥 FIX — correct component imports
+import StatCard from "../../components/analytics/StatCard";
+import ChartCard from "../../components/analytics/ChartCard";
+import RealTimeChart from "../../components/analytics/RealTimeChart";
+import MiniLine from "../../components/analytics/MiniLine";
+import MiniBar from "../../components/analytics/MiniBar";
+import PieMini from "../../components/analytics/PieMini";
+import { useNotify } from "../../components/dashboard/NotificationProvider";
 
-import { exportToCSV, aggregateByMonth } from "../../utils/analytics";
+import { exportToCSV } from "../../utils/analytics";
 
 // demo data (you will replace with API)
 const users = [

@@ -1,4 +1,3 @@
-// src/pages/admin/EditCourse.jsx
 import React, { useEffect, useState } from "react";
 import {
   Box,
@@ -15,7 +14,9 @@ import { motion } from "framer-motion";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 
 import { useParams, useNavigate } from "react-router-dom";
-import { useNotify } from "../../components/NotificationProvider";
+
+// 🔥 FIXED
+import { useNotifications } from "../../contexts/NotificationContext";
 
 const categories = [
   { key: "devops", label: "DevOps" },

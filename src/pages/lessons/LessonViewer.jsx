@@ -1,7 +1,9 @@
-import React from 'react'
-import { useParams } from 'react-router-dom'
-import { Box, Container, Typography, Paper } from '@mui/material'
-import ReactPlayer from 'react-player'
+// src/pages/lessons/LessonViewer.jsx
+import React from "react";
+import { useParams } from "react-router-dom";
+import { Box, Container, Typography, Paper } from "@mui/material";
+import ReactPlayer from "react-player";
+
 
 export default function LessonViewer(){
   const { category, tool, lessonId } = useParams()

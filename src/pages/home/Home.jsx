@@ -1,10 +1,11 @@
-// src/pages/Home.jsx (NEON V3)
+// src/pages/home/Home.jsx (NEON V3)
 import React from "react";
 import { Box, Grid, Typography } from "@mui/material";
-import HeroPanel from "../components/HeroPanel";
-import CourseCard from "../components/CourseCard";
 import { motion } from "framer-motion";
 
+// FIXED IMPORTS
+import HeroPanel from "../../components/layout/HeroPanel";
+import CourseCard from "../../components/common/CourseCard";
 export default function Home() {
   const featured = [
     {

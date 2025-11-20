@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { Typography, Paper, Box, Button, Grid } from "@mui/material";
 
 // ✅ FIXED IMPORT PATH
-import { useNotify } from "../../components/NotificationProvider";
+import { useNotify } from "../../components/dashboard/NotificationProvider";
 
 export default function Projects() {
   const notify = useNotify();

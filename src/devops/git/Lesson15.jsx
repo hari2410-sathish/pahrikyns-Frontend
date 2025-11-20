@@ -2,7 +2,8 @@
 // Full Detailed Git Lesson 15 — Git Worktrees (multiple branches checked out simultaneously)
 // Pure JSX + Tailwind
 
-import LessonUI from "../../components/LessonUI.jsx";
+import LessonUI from "../../components/lessons/LessonUI.jsx";
+
 
 
 export default function Lesson15() {

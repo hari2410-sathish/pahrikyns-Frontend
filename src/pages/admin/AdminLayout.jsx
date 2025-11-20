@@ -1,40 +1,35 @@
 // src/pages/admin/AdminLayout.jsx
 import React from "react";
 import { Box } from "@mui/material";
-import AppSidebar from "../../components/layout/AppSidebar";
-
-import Topbar from "./Topbar";
 import { Outlet } from "react-router-dom";
+
+import Sidebar from "./Sidebar"; // 🔥 admin folder
+import Topbar from "./Topbar";
+
+// Contexts
 import { useLoading } from "../../contexts/LoadingContext";
-import LoadingSpinner from "../../components/LoadingSpinner";
+
+// 🔥 correct location
+import LoadingSpinner from "../../components/common/LoadingSpinner";
 
 export default function AdminLayout() {
   const { visible } = useLoading();
 
   return (
-    <Box sx={{ display: "flex", minHeight: "100vh", background: "transparent" }}>
+    <Box sx={{ display: "flex", minHeight: "100vh" }}>
       
       {/* Sidebar */}
       <Sidebar />
 
-      {/* Right Content */}
-      <Box
-        sx={{
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-          overflowY: "auto",
-        }}
-      >
+      {/* Right side */}
+      <Box sx={{ flex: 1, display: "flex", flexDirection: "column" }}>
         <Topbar />
-
-        {/* Page Content - FULL WIDTH */}
-        <Box sx={{ p: { xs: 2, md: 3 }, width: "100%", maxWidth: "100%" }}>
+        
+        <Box sx={{ p: { xs: 2, md: 3 }, width: "100%" }}>
           <Outlet />
         </Box>
       </Box>
 
-      {/* Global Loading */}
       <LoadingSpinner open={visible} />
     </Box>
   );

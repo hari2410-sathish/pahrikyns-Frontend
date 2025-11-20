@@ -1,9 +1,11 @@
-// src/pages/CourseTools.jsx
+// src/pages/courses/CourseTools.jsx
 import React from "react";
 import { Box, Card, CardContent, Typography, Button, Grid } from "@mui/material";
 import { Link, useParams } from "react-router-dom";
 
-import { courses } from "../data/coursesData";  // ✅ Correct
+// ✅ Correct Path
+import { courses } from "../../data/coursesData";
+
 
 export default function CourseTools() {
   const { category } = useParams();

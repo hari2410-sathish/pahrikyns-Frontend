@@ -2,7 +2,7 @@
 // Full Detailed Git Lesson 9 — Stashing & Cleaning (git stash, git stash apply/pop, git clean)
 // Pure JSX + Tailwind (No external libraries)
 
-import LessonUI from "../../components/LessonUI.jsx";
+import LessonUI from "../../components/lessons/LessonUI.jsx";
 
 
 export default function Lesson9() {

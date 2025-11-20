@@ -1,4 +1,5 @@
-// src/components/Sidebar.jsx
+// src/components/layout/Sidebar.jsx
+
 import React from "react";
 import {
   Drawer,
@@ -22,8 +23,12 @@ import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
 
 import { Link } from "react-router-dom";
-import { navbarCourses } from "../data/navbarCourses";
-import { AppThemeContext } from "../ThemeContext";
+
+// FIXED: Correct path for data
+import { navbarCourses } from "../../data/navbarCourses";
+
+// FIXED: Correct ThemeContext path
+import { AppThemeContext } from "../../ThemeContext";
 
 export default function Sidebar({ open, onClose }) {
   const { variant, setVariant } = React.useContext(AppThemeContext);
@@ -93,9 +98,7 @@ export default function Sidebar({ open, onClose }) {
         <Divider sx={{ my: 2, borderColor: "rgba(255,255,255,0.1)" }} />
 
         {/* CATEGORY: DevOps - dynamic listing */}
-        <Typography
-          sx={{ px: 2, py: 1, opacity: 0.6, fontSize: 13, letterSpacing: 1 }}
-        >
+        <Typography sx={{ px: 2, py: 1, opacity: 0.6, fontSize: 13, letterSpacing: 1 }}>
           DEVOPS TOOLS
         </Typography>
 
@@ -130,6 +133,7 @@ export default function Sidebar({ open, onClose }) {
 
         {/* Theme Toggle */}
         <Divider sx={{ my: 2, borderColor: "rgba(255,255,255,0.1)" }} />
+
         <ListItemButton onClick={toggleTheme}>
           <ListItemIcon>
             {variant === "futuristic" ? (
@@ -139,9 +143,7 @@ export default function Sidebar({ open, onClose }) {
             )}
           </ListItemIcon>
           <ListItemText
-            primary={
-              variant === "futuristic" ? "Light Mode" : "Futuristic Mode"
-            }
+            primary={variant === "futuristic" ? "Light Mode" : "Futuristic Mode"}
           />
         </ListItemButton>
       </List>

@@ -1,35 +1,45 @@
+// src/components/dashboard/DashboardCharts/LineChart.jsx
 import React from "react";
+import { Line } from "react-chartjs-2";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Tooltip,
+  Legend,
+} from "chart.js";
 
-export default function LineChart({ data = [2, 6, 4, 8, 6, 10, 9] }) {
-  const max = Math.max(...data, 1);
-  const points = data
-    .map((v, i) => `${(i / (data.length - 1)) * 100},${100 - (v / max) * 100}`)
-    .join(" ");
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  PointElement,
+  LineElement,
+  Tooltip,
+  Legend
+);
 
-  return (
-    <div className="holo-card">
-      <div className="widget-header">
-        <h3>Study Activity (7 days)</h3>
-      </div>
-      <svg
-        viewBox="0 0 100 100"
-        preserveAspectRatio="none"
-        style={{ width: "100%", height: 120 }}
-      >
-        <polyline
-          points={points}
-          fill="none"
-          stroke="#06b6d4"
-          strokeWidth="0.9"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <polyline
-          points={`${points} 100,100 0,100 0`}
-          fill="#06b6d422"
-          stroke="none"
-        />
-      </svg>
-    </div>
-  );
+export default function LineChart({ data }) {
+  const options = {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: true,
+        labels: { color: "#fff" },
+      },
+    },
+    scales: {
+      x: {
+        ticks: { color: "#e5e7eb" },
+        grid: { color: "rgba(148,163,184,0.25)" },
+      },
+      y: {
+        ticks: { color: "#e5e7eb" },
+        grid: { color: "rgba(148,163,184,0.18)" },
+      },
+    },
+  };
+
+  return <Line data={data} options={options} />;
 }

@@ -1,4 +1,3 @@
-// src/pages/admin/Topbar.jsx
 import React, { useState } from "react";
 import {
   Box,
@@ -17,7 +16,9 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import SettingsIcon from "@mui/icons-material/Settings";
 import { motion } from "framer-motion";
 
-import NotificationsPanel from "../../components/NotificationsPanel";
+// ✅ Correct Path
+import NotificationsPanel from "../../components/layout/NotificationsPanel";
+
 import { useNotifications } from "../../contexts/NotificationContext";
 import { useAdminAuth } from "../../contexts/AdminAuthContext";
 

@@ -1,4 +1,4 @@
-// src/pages/LessonList.jsx
+// src/pages/lessons/LessonList.jsx
 import React from "react";
 import { useParams, Link } from "react-router-dom";
 import {
@@ -10,9 +10,10 @@ import {
   Box
 } from "@mui/material";
 
-import { gitLessons } from "../devops/git/GitLessons";
-import { dockerLessons } from "../devops/docker/DockerLessons";
-import { jenkinsLessons } from "../devops/jenkins/JenkinsLessons";
+// Lesson imports
+import { gitLessons } from "../../devops/git/GitLessons";
+import { dockerLessons } from "../../devops/docker/DockerLessons";
+import { jenkinsLessons } from "../../devops/jenkins/JenkinsLessons";
 
 export default function LessonList() {
   const { category, tool } = useParams();
@@ -25,6 +26,7 @@ export default function LessonList() {
 
   const raw = toolMap[tool];
 
+  // ❌ Missing earlier — now inside function
   if (!raw) {
     return (
       <Box sx={{ p: 6 }}>
@@ -61,7 +63,7 @@ export default function LessonList() {
 
       <Grid container spacing={3}>
         {lessonsArray.map((l, idx) => (
-          <Grid key={l.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+          <Grid key={l.id} item xs={12} sm={6} md={4} lg={3}>
             <Card
               sx={{
                 borderRadius: "18px",

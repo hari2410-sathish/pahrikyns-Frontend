@@ -1,8 +1,11 @@
-import React from 'react'
-import { useParams, Link as RouterLink } from 'react-router-dom'
-import { Box, Container, Grid, Typography, Button, Chip } from '@mui/material'
-import LessonList from '../components/LessonList'
-import { useProgress } from '../contexts/ProgressContext'
+// src/pages/lessons/ToolCourse.jsx
+import React from "react";
+import { useParams, Link as RouterLink } from "react-router-dom";
+import { Box, Container, Grid, Typography, Button, Chip } from "@mui/material";
+
+import LessonList from "../../components/lessons/LessonList";
+import { useProgress } from "../../contexts/ProgressContext";
+
 
 // function to build lesson outline according to your rules
 function buildLessons(toolKey, type='devops'){

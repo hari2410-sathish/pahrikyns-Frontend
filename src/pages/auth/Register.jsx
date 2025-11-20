@@ -1,4 +1,4 @@
-// src/pages/Register.jsx — V3 Modern Gradient Premium
+// src/pages/Register.jsx — FIXED
 
 import React, { useState } from "react";
 import {
@@ -18,15 +18,22 @@ import PhoneIphoneIcon from "@mui/icons-material/PhoneIphone";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 
+// 🔥 FIXED IMPORTS
+import { useNotifications } from "../../contexts/NotificationContext";
+
+import { useNavigate } from "react-router-dom";
+
 export default function Register() {
   const [showPass, setShowPass] = useState(false);
-
   const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
     password: "",
   });
+
+  const { notify } = useNotifications();
+  const nav = useNavigate();
 
   function updateField(key, val) {
     setForm((prev) => ({ ...prev, [key]: val }));
@@ -36,10 +43,12 @@ export default function Register() {
     e.preventDefault();
 
     if (!form.name || !form.email || !form.phone || !form.password) {
-      return alert("Please fill all fields");
+      notify("Please fill all fields", "error");
+      return;
     }
 
-    alert("Registration success! (connect backend here)");
+    notify("Account created successfully!", "success");
+    nav("/login");
   }
 
   return (
@@ -50,8 +59,7 @@ export default function Register() {
         alignItems: "center",
         justifyContent: "center",
         px: { xs: 2, md: 4 },
-        background:
-          "linear-gradient(135deg, #191445 0%, #5a1fdc 45%, #f441c8 100%)",
+        background: "linear-gradient(135deg, #191445 0%, #5a1fdc 45%, #f441c8 100%)",
       }}
     >
       <Box
@@ -59,28 +67,19 @@ export default function Register() {
           width: "100%",
           maxWidth: 1200,
           display: "flex",
-          alignItems: "center",
           justifyContent: "space-between",
           gap: { xs: 4, md: 6 },
         }}
       >
-        {/* LEFT ILLUSTRATION */}
-        <Box
-          sx={{
-            flex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+        {/* Illustration */}
+        <Box sx={{ flex: 1, display: "flex", justifyContent: "center" }}>
           <img
             src="https://cdni.iconscout.com/illustration/premium/thumb/register-account-10238490-8297110.png"
-            alt="Register illustration"
             style={{ width: "100%", maxWidth: "520px" }}
           />
         </Box>
 
-        {/* RIGHT — WHITE CARD */}
+        {/* Form Card */}
         <Paper
           elevation={16}
           sx={{
@@ -88,25 +87,14 @@ export default function Register() {
             maxWidth: 460,
             borderRadius: 6,
             p: { xs: 3, md: 4 },
-            background:
-              "linear-gradient(135deg, #ffffff 0%, #f9f4ff 40%, #fdfbff 100%)",
+            background: "linear-gradient(135deg, #ffffff 0%, #f9f4ff 40%, #fdfbff 100%)",
           }}
         >
-          <Typography
-            variant="h4"
-            sx={{ fontWeight: 800, mb: 2, color: "#111827" }}
-          >
+          <Typography variant="h4" sx={{ fontWeight: 800, mb: 2 }}>
             Create Account
           </Typography>
 
-          <Typography
-            sx={{ mb: 4, fontSize: 14, color: "#6b7280" }}
-          >
-            Join and start your learning journey today
-          </Typography>
-
           <form onSubmit={handleSubmit}>
-            {/* NAME */}
             <TextField
               label="Full Name"
               fullWidth
@@ -116,56 +104,53 @@ export default function Register() {
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <PersonOutlineIcon sx={{ color: "#9ca3af" }} />
+                    <PersonOutlineIcon />
                   </InputAdornment>
                 ),
               }}
             />
 
-            {/* EMAIL */}
             <TextField
-              label="Email"
               fullWidth
+              label="Email"
               sx={{ mb: 2.5, "& .MuiOutlinedInput-root": { borderRadius: 999 } }}
               value={form.email}
               onChange={(e) => updateField("email", e.target.value)}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <MailOutlineIcon sx={{ color: "#9ca3af" }} />
+                    <MailOutlineIcon />
                   </InputAdornment>
                 ),
               }}
             />
 
-            {/* PHONE */}
             <TextField
-              label="Phone"
               fullWidth
+              label="Phone"
               sx={{ mb: 2.5, "& .MuiOutlinedInput-root": { borderRadius: 999 } }}
               value={form.phone}
               onChange={(e) => updateField("phone", e.target.value)}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <PhoneIphoneIcon sx={{ color: "#9ca3af" }} />
+                    <PhoneIphoneIcon />
                   </InputAdornment>
                 ),
               }}
             />
 
-            {/* PASSWORD */}
             <TextField
+              fullWidth
               label="Password"
               type={showPass ? "text" : "password"}
-              fullWidth
-              sx={{ mb: 3, "& .MuiOutlinedInput-root": { borderRadius: 999 } }}
+              sx={{ mb: 3.5, "& .MuiOutlinedInput-root": { borderRadius: 999 } }}
               value={form.password}
               onChange={(e) => updateField("password", e.target.value)}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <LockOutlinedIcon sx={{ color: "#9ca3af" }} />
+                    <LockOutlinedIcon />
                   </InputAdornment>
                 ),
                 endAdornment: (
@@ -178,41 +163,28 @@ export default function Register() {
               }}
             />
 
-            {/* BUTTON */}
             <Button
               type="submit"
               fullWidth
               sx={{
-                mt: 1,
                 py: 1.2,
                 borderRadius: 999,
                 fontWeight: 700,
                 textTransform: "none",
-                fontSize: 15,
                 background:
                   "linear-gradient(90deg, #f441c8 0%, #9b4dff 40%, #2563eb 100%)",
-                color: "white",
-                "&:hover": {
-                  background:
-                    "linear-gradient(90deg, #f441c8 0%, #8b3ef0 40%, #1d4ed8 100%)",
-                },
+                color: "#fff",
               }}
             >
               Register
             </Button>
           </form>
 
-          <Typography
-            sx={{
-              mt: 3,
-              textAlign: "center",
-              fontSize: 14,
-              color: "#6b7280",
-            }}
-          >
+          <Typography sx={{ mt: 3, textAlign: "center", fontSize: 14 }}>
             Already have an account?{" "}
             <span
-              style={{ color: "#2563eb", cursor: "pointer", fontWeight: 600 }}
+              style={{ color: "#2563eb", fontWeight: 600, cursor: "pointer" }}
+              onClick={() => nav("/login")}
             >
               Login
             </span>

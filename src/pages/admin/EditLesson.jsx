@@ -14,8 +14,8 @@ import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 
-// 🔔 Notification System
-import { useNotify } from "../../components/NotificationProvider";
+// 🔥 FIXED
+import { useNotifications } from "../../contexts/NotificationContext";
 
 export default function EditLesson() {
   const { lessonId } = useParams();
