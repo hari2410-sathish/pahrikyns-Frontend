@@ -2,7 +2,8 @@
 // Full Detailed Git Lesson 17 — Git Cherry-pick (selective commits across branches)
 // Pure JSX + Tailwind
 
-import LessonUI from "../../components/LessonUI.jsx";
+import LessonUI from "../../components/lessons/LessonUI.jsx";
+
 
 
 export default function Lesson17() {

@@ -2,7 +2,8 @@
 import React from "react";
 import { Box, Grid, Typography, Chip } from "@mui/material";
 import { motion } from "framer-motion";
-import CourseCard from "../components/CourseCard";
+import CourseCard from "../../components/common/CourseCard";
+
 
 const featured = [
   {

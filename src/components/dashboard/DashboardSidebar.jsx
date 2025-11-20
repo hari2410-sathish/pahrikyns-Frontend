@@ -13,7 +13,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 
 const NAV_LINKS = [
   { label: "Dashboard", icon: <DashboardIcon fontSize="small" />, to: "/dashboard" },
-  { label: "My Courses", icon: <SchoolIcon fontSize="small" />, to: "/my-courses" },
+  { label: "My Courses", icon: <SchoolIcon fontSize="small" />, to: "/dashboard/my-courses" },
   { label: "Lesson Progress", icon: <MenuBookIcon fontSize="small" />, to: "/dashboard/progress" },
   {
     label: "MCQ Tests",
@@ -44,26 +44,24 @@ export default function Sidebar() {
   };
 
   const handleSignOut = () => {
-    // 🔥 later, replace with Firebase signOut(auth)
-    localStorage.clear(); // clear any saved auth/progress for now
+    localStorage.clear();
     navigate("/login");
   };
 
+  // 🔥 FIXED ROUTES
   const goProfile = () => {
-    navigate("/profile");
+    navigate("/dashboard/profile");
     setProfileOpen(false);
   };
 
   const goAccountSettings = () => {
-    navigate("/account-settings");
+    navigate("/dashboard/settings");
     setProfileOpen(false);
   };
 
   return (
-    <aside
-      className={`neon-sidebar holo-card ${collapsed ? "sidebar-collapsed" : ""}`}
-    >
-      {/* Logo / Title */}
+    <aside className={`neon-sidebar holo-card ${collapsed ? "sidebar-collapsed" : ""}`}>
+      {/* Logo */}
       <div className="sidebar-header">
         <div className="sidebar-logo" />
         {!collapsed && (
@@ -131,17 +129,11 @@ export default function Sidebar() {
           <Link
             key={item.label}
             to={item.to}
-            className={`sidebar-link nav-item-v2 ${
-              isActive(item.to) ? "active" : ""
-            }`}
+            className={`sidebar-link nav-item-v2 ${isActive(item.to) ? "active" : ""}`}
           >
             <span className="sidebar-link-icon">{item.icon}</span>
-            {!collapsed && (
-              <span className="sidebar-link-label">{item.label}</span>
-            )}
-            {!collapsed && item.badge && (
-              <span className="sidebar-badge">{item.badge}</span>
-            )}
+            {!collapsed && <span className="sidebar-link-label">{item.label}</span>}
+            {!collapsed && item.badge && <span className="sidebar-badge">{item.badge}</span>}
           </Link>
         ))}
       </nav>

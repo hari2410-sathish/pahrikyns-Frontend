@@ -1,8 +1,8 @@
 // File: src/lessons/devops/git/Lesson14.jsx
 // Full Detailed Git Lesson 14 — Hooks: client-side & server-side (pre-commit, pre-push, pre-receive)
 // Pure JSX + Tailwind (No external libraries)
+import LessonUI from "../../components/lessons/LessonUI.jsx";
 
-import LessonUI from "../../components/LessonUI.jsx";
 
 
 export default function Lesson14() {

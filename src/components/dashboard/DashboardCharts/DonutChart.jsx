@@ -1,10 +1,26 @@
-import { getProgress } from "../../../store/progressStore";
+// src/components/dashboard/DashboardCharts/DonutChart.jsx
+import React from "react";
+import { Doughnut } from "react-chartjs-2";
+import { Chart as ChartJS, ArcElement, Tooltip, Legend } from "chart.js";
 
-export default function DonutChart() {
-  const p = getProgress();
+ChartJS.register(ArcElement, Tooltip, Legend);
 
-  const segments = [
-    { label: "DevOps", value: p.devops || 0, color: "#06b6d4" },
-    { label: "Cloud", value: p.aws || 0, color: "#7c3aed" },
-    { label: "Linux", value: p.linux || 0, color: "#22c55e" },
-  ];
+export default function DonutChart({ data }) {
+  const options = {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: true,
+        position: "bottom",
+        labels: { color: "#fff" },
+      },
+      tooltip: {
+        callbacks: {
+          label: (ctx) => `${ctx.label}: ${ctx.raw}`,
+        },
+      },
+    },
+  };
+
+  return <Doughnut data={data} options={options} />;
+}

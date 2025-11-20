@@ -1,4 +1,4 @@
-// src/pages/Login.jsx — V3 Modern Gradient Premium
+// src/pages/Login.jsx — V3 Modern Gradient Premium FIXED
 
 import React, { useState } from "react";
 import {
@@ -16,20 +16,30 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 
+// 🔥 FIXED IMPORTS
+import { useNotifications } from "../../contexts/NotificationContext";
+
+import { useNavigate } from "react-router-dom";
+
 export default function Login() {
   const [showPass, setShowPass] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const { notify } = useNotifications(); // FIXED
+  const nav = useNavigate(); // FIXED
+
   function handleSubmit(e) {
     e.preventDefault();
 
-    // TODO: replace with your real login (notify + navigate)
     if (!email.trim() || !password.trim()) {
-      alert("Please fill in both fields");
+      notify("Please fill in both fields", "error");
       return;
     }
-    alert("Login success (wire this to backend)");
+
+    // Replace with backend
+    notify("Login successful!", "success");
+    nav("/dashboard");
   }
 
   return (
@@ -41,12 +51,9 @@ export default function Login() {
         justifyContent: "center",
         px: { xs: 2, md: 4 },
         py: { xs: 4, md: 0 },
-        // 🔮 background gradient like reference
-        background:
-          "linear-gradient(135deg, #191445 0%, #5a1fdc 45%, #f441c8 100%)",
+        background: "linear-gradient(135deg, #191445 0%, #5a1fdc 45%, #f441c8 100%)",
       }}
     >
-      {/* MAIN WRAPPER: illustration left, card right */}
       <Box
         sx={{
           width: "100%",
@@ -57,26 +64,15 @@ export default function Login() {
           gap: { xs: 4, md: 6 },
         }}
       >
-        {/* LEFT SIDE — Illustration */}
-        <Box
-          sx={{
-            flex: 1,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
+        {/* Illustration */}
+        <Box sx={{ flex: 1, display: "flex", justifyContent: "center" }}>
           <img
             src="https://cdni.iconscout.com/illustration/premium/thumb/login-authentication-security-password-10238492-8297111.png"
-            alt="Login illustration"
-            style={{
-              width: "100%",
-              maxWidth: "520px",
-            }}
+            style={{ width: "100%", maxWidth: "520px" }}
           />
         </Box>
 
-        {/* RIGHT SIDE — White rounded login card */}
+        {/* Login Card */}
         <Paper
           elevation={16}
           sx={{
@@ -84,68 +80,40 @@ export default function Login() {
             maxWidth: 460,
             borderRadius: 6,
             p: { xs: 3, md: 4 },
-            background:
-              "linear-gradient(135deg, #ffffff 0%, #f9f4ff 40%, #fdfbff 100%)",
+            background: "linear-gradient(135deg, #ffffff 0%, #f9f4ff 40%, #fdfbff 100%)",
           }}
         >
-          {/* Heading */}
-          <Typography
-            variant="h4"
-            sx={{ fontWeight: 800, mb: 1.5, color: "#111827" }}
-          >
+          <Typography variant="h4" sx={{ fontWeight: 800, mb: 1.5 }}>
             Welcome Back
-          </Typography>
-          <Typography
-            sx={{
-              mb: 4,
-              fontSize: 14,
-              color: "#6b7280",
-            }}
-          >
-            Log in to continue your learning journey
           </Typography>
 
           <form onSubmit={handleSubmit}>
-            {/* Email field */}
             <TextField
               label="Email"
               fullWidth
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              sx={{
-                mb: 2.5,
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 999,
-                  backgroundColor: "#ffffff",
-                },
-              }}
+              sx={{ mb: 2.5, "& .MuiOutlinedInput-root": { borderRadius: 999 } }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <MailOutlineIcon sx={{ color: "#9ca3af" }} />
+                    <MailOutlineIcon />
                   </InputAdornment>
                 ),
               }}
             />
 
-            {/* Password field */}
             <TextField
               label="Password"
               type={showPass ? "text" : "password"}
               fullWidth
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              sx={{
-                mb: 3.5,
-                "& .MuiOutlinedInput-root": {
-                  borderRadius: 999,
-                  backgroundColor: "#ffffff",
-                },
-              }}
+              sx={{ mb: 3.5, "& .MuiOutlinedInput-root": { borderRadius: 999 } }}
               InputProps={{
                 startAdornment: (
                   <InputAdornment position="start">
-                    <LockOutlinedIcon sx={{ color: "#9ca3af" }} />
+                    <LockOutlinedIcon />
                   </InputAdornment>
                 ),
                 endAdornment: (
@@ -158,48 +126,29 @@ export default function Login() {
               }}
             />
 
-            {/* Gradient Login Button */}
             <Button
               type="submit"
               fullWidth
               sx={{
-                mt: 0.5,
-                py: 1.1,
+                mt: 1,
+                py: 1.2,
                 borderRadius: 999,
                 fontWeight: 700,
                 textTransform: "none",
-                fontSize: 15,
                 background:
                   "linear-gradient(90deg, #f441c8 0%, #9b4dff 40%, #2563eb 100%)",
-                color: "white",
-                boxShadow: "0 18px 40px rgba(37, 99, 235, 0.45)",
-                "&:hover": {
-                  background:
-                    "linear-gradient(90deg, #f441c8 0%, #8b3ef0 40%, #1d4ed8 100%)",
-                  boxShadow: "0 20px 45px rgba(37, 99, 235, 0.6)",
-                },
+                color: "#fff",
               }}
             >
               Login
             </Button>
           </form>
 
-          {/* Register link */}
-          <Typography
-            sx={{
-              mt: 3,
-              textAlign: "center",
-              fontSize: 14,
-              color: "#6b7280",
-            }}
-          >
-            Don&apos;t have an account?{" "}
+          <Typography sx={{ mt: 3, textAlign: "center", fontSize: 14 }}>
+            Don’t have an account?{" "}
             <span
-              style={{
-                color: "#2563eb",
-                cursor: "pointer",
-                fontWeight: 600,
-              }}
+              style={{ color: "#2563eb", fontWeight: 600, cursor: "pointer" }}
+              onClick={() => nav("/register")}
             >
               Register
             </span>

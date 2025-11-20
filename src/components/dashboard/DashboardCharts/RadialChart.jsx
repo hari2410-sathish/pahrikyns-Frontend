@@ -1,54 +1,56 @@
+// src/components/dashboard/DashboardCharts/RadialChart.jsx
+
 import React from "react";
+import { PolarArea } from "react-chartjs-2";
+import {
+  Chart as ChartJS,
+  RadialLinearScale,
+  ArcElement,
+  Tooltip,
+  Legend
+} from "chart.js";
 
-export default function RadialChart({ percent = 72 }) {
-  const r = 40;
-  const c = 2 * Math.PI * r;
-  const dash = (percent / 100) * c;
+ChartJS.register(RadialLinearScale, ArcElement, Tooltip, Legend);
 
-  return (
-    <div className="holo-card radial-widget">
-      <svg width={120} height={120} viewBox="0 0 120 120">
-        <defs>
-          <linearGradient id="radial-grad" x1="0" x2="1">
-            <stop offset="0" stopColor="#06b6d4" />
-            <stop offset="1" stopColor="#7c3aed" />
-          </linearGradient>
-        </defs>
-        <g transform="translate(60,60)">
-          <circle r={r} fill="#050b12" stroke="#050b12" strokeWidth="10" />
-          <circle
-            r={r}
-            fill="transparent"
-            stroke="#111827"
-            strokeWidth="10"
-            strokeDasharray={`${c} ${c}`}
-            transform="rotate(-90)"
-          />
-          <circle
-            r={r}
-            fill="transparent"
-            stroke="url(#radial-grad)"
-            strokeWidth="10"
-            strokeLinecap="round"
-            strokeDasharray={`${dash} ${c - dash}`}
-            transform="rotate(-90)"
-          />
-          <text
-            x="0"
-            y="6"
-            textAnchor="middle"
-            fontSize="16"
-            fontWeight="800"
-            fill="#e5f9ff"
-          >
-            {percent}%
-          </text>
-        </g>
-      </svg>
-      <div className="radial-text">
-        <h3>Overall Course Progress</h3>
-        <p>Average completion across your active DevOps courses.</p>
-      </div>
-    </div>
-  );
+export default function RadialChart({ labels = [], values = [] }) {
+  const chartData = {
+    labels,
+    datasets: [
+      {
+        data: values,
+        backgroundColor: [
+          "rgba(59,130,246,0.7)",   // Blue
+          "rgba(16,185,129,0.7)",   // Green
+          "rgba(244,63,94,0.7)",    // Red
+          "rgba(249,115,22,0.7)"    // Orange
+        ],
+        borderWidth: 1,
+        borderColor: "rgba(255,255,255,0.2)",
+        hoverBorderColor: "#fff",
+      },
+    ],
+  };
+
+  const options = {
+    responsive: true,
+    plugins: {
+      legend: {
+        display: true,
+        position: "bottom",
+        labels: { color: "#fff" },
+      },
+    },
+    scales: {
+      r: {
+        ticks: { display: false },
+        grid: { color: "rgba(255,255,255,0.1)" },
+      },
+    },
+    animation: {
+      duration: 900,
+      easing: "easeOutQuart",
+    },
+  };
+
+  return <PolarArea data={chartData} options={options} />;
 }

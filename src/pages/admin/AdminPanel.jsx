@@ -1,3 +1,4 @@
+// src/pages/admin/AdminPanel.jsx
 import React from "react";
 import { Box, Grid, Paper, Typography, Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";

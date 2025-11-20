@@ -23,7 +23,10 @@ import EditIcon from "@mui/icons-material/Edit";
 import AddPhotoAlternateIcon from "@mui/icons-material/AddPhotoAlternate";
 import SearchIcon from "@mui/icons-material/Search";
 
+
 import { useNavigate } from "react-router-dom";
+
+// ✅ Correct path (NOT `contexts/NotificationContext` inside admin!)
 import { useNotifications } from "../../contexts/NotificationContext";
 
 export default function ManageCourses() {

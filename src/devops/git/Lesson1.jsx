@@ -3,7 +3,8 @@
 // Pure JSX + Tailwind (Drop-in ready)
 
 import { useState } from "react";
-import LessonUI from "../../components/LessonUI.jsx";
+import LessonUI from "../../components/lessons/LessonUI.jsx";
+
 
 
 // Small reusable Copy button

@@ -1,6 +1,7 @@
 import React from 'react'
 import { Box, Grid, Typography, Container } from '@mui/material'
-import CourseCard from '../components/CourseCard'
+import CourseCard from "../../components/common/CourseCard";
+
 
 // sample categories & tools data (replace with API data)
 const data = [

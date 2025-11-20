@@ -1,6 +1,7 @@
-import React from 'react'
-import { useParams } from 'react-router-dom'
-import { Container, Typography, Paper, Box } from '@mui/material'
+// src/pages/lessons/ProjectPage.jsx
+import React from "react";
+import { useParams } from "react-router-dom";
+import { Container, Typography, Paper, Box } from "@mui/material";
 
 export default function ProjectPage(){
   const { category, tool, lessonId } = useParams()

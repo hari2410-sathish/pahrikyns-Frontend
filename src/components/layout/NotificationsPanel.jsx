@@ -1,8 +1,11 @@
-// src/components/NotificationsPanel.jsx
+// src/components/layout/NotificationsPanel.jsx
 import React from "react";
 import { Box, Paper, Typography, IconButton, Stack, Button } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
-import { useNotifications } from "../contexts/NotificationContext";
+
+// 🔥 FIXED CONTEXT PATH
+import { useNotifications } from "../../contexts/NotificationContext";
+
 
 export default function NotificationsPanel({ onClose }) {
   const { items, markSeen, remove, clearAll } = useNotifications();

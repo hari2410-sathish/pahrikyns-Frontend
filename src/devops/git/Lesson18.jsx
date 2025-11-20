@@ -2,7 +2,7 @@
 // Full Detailed Git Lesson 18 — Git Patch & Format-Patch (create, apply, email patches)
 // Pure JSX + Tailwind
 
-import LessonUI from "../../components/LessonUI.jsx";
+import LessonUI from "../../components/lessons/LessonUI.jsx";
 
 export default function Lesson18() {
   return (

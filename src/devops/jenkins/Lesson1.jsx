@@ -1,4 +1,5 @@
-import CodeBlock from "../../components/CodeBlock";
+import LessonUI from "../../components/lessons/LessonUI.jsx";
+
 
 export default function Lesson1() {
   return (

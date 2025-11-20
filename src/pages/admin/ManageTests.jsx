@@ -1,4 +1,5 @@
 // src/pages/admin/ManageTests.jsx
+// src/pages/admin/ManageTests.jsx
 import React, { useEffect, useState, useMemo } from "react";
 import {
   Box,
@@ -19,13 +20,16 @@ import {
 import { DataGrid } from "@mui/x-data-grid";
 import { motion } from "framer-motion";
 
+// Icons
 import DeleteIcon from "@mui/icons-material/Delete";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import EditIcon from "@mui/icons-material/Edit";
 import SearchIcon from "@mui/icons-material/Search";
 
 import { useNavigate } from "react-router-dom";
-import { useNotify } from "../../components/NotificationProvider";
+
+// 🔥 FIXED IMPORT
+import { useNotifications } from "../../contexts/NotificationContext";
 
 export default function ManageTests() {
   const nav = useNavigate();

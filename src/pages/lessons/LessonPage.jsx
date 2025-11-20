@@ -1,17 +1,16 @@
-// src/pages/LessonPage.jsx
+// src/pages/lessons/LessonPage.jsx
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Lesson sets
-import { gitLessons } from "../devops/git/GitLessons";
-import { dockerLessons } from "../devops/docker/DockerLessons";
-import { jenkinsLessons } from "../devops/jenkins/JenkinsLessons";
+// FIXED imports
+import { gitLessons } from "../../devops/git/GitLessons";
+import { dockerLessons } from "../../devops/docker/DockerLessons";
+import { jenkinsLessons } from "../../devops/jenkins/JenkinsLessons";
 
-// Components
-import LessonSidebar from "../components/LessonSidebar";
-import ProgressBar from "../components/ProgressBar";
-import TableOfContents from "../components/TableOfContents";
+import LessonSidebar from "../../components/lessons/LessonSidebar";
+import ProgressBar from "../../components/lessons/ProgressBar";
+import TableOfContents from "../../components/lessons/TableOfContents";
 
 export default function LessonPage() {
   const { category, tool, lessonId } = useParams();

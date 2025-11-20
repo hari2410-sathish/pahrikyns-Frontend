@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { TextField, Paper, List, ListItem, ListItemButton } from "@mui/material";
 import { Link } from "react-router-dom";
-import { navbarCourses } from "../data/navbarCourses";
+import { navbarCourses } from "../../data/navbarCourses";
 
 export default function SearchBar() {
   const [query, setQuery] = useState("");

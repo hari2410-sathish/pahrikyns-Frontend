@@ -1,3 +1,4 @@
+// src/main.jsx
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
@@ -9,6 +10,8 @@ import AppThemeProvider from "./ThemeContext";
 import AdminAuthProvider from "./contexts/AdminAuthContext";
 import NotificationProvider from "./contexts/NotificationContext";
 import LoadingProvider from "./contexts/LoadingContext";
+import { UserProfileProvider } from "./contexts/UserProfileContext";
+import { UIProvider } from "./contexts/UIContext";  // 🔥 ADD THIS
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
@@ -17,7 +20,11 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <AdminAuthProvider>
           <NotificationProvider>
             <LoadingProvider>
-              <App />
+              <UserProfileProvider>
+                <UIProvider>
+                  <App />
+                </UIProvider>
+              </UserProfileProvider>
             </LoadingProvider>
           </NotificationProvider>
         </AdminAuthProvider>

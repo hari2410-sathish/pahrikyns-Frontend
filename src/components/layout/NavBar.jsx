@@ -1,4 +1,5 @@
-// PREMIUM ANIMATED NAVBAR
+// src/components/layout/NavBar.jsx
+
 import React, { useState, useContext } from "react";
 import {
   AppBar,
@@ -11,14 +12,22 @@ import {
   IconButton,
   Box,
 } from "@mui/material";
+
 import MenuIcon from "@mui/icons-material/Menu";
 import DarkModeIcon from "@mui/icons-material/DarkMode";
 import LightModeIcon from "@mui/icons-material/LightMode";
+
 import { Link } from "react-router-dom";
-import { navbarCourses } from "../data/navbarCourses";
-import { AppThemeContext } from "../ThemeContext";
+
+// DATA
+import { navbarCourses } from "../../data/navbarCourses";
+
+// CONTEXT (FIXED PATH)
+import { AppThemeContext } from "../../ThemeContext";
+
+// COMPONENTS (FIXED PATHS)
 import Sidebar from "./Sidebar";
-import SearchBar from "./SearchBar";
+import SearchBar from "../common/SearchBar";
 
 export default function NavBar() {
   const [courseMenu, setCourseMenu] = useState(null);
@@ -42,7 +51,7 @@ export default function NavBar() {
       }}
     >
       <Toolbar sx={{ display: "flex", justifyContent: "space-between", gap: 3 }}>
-        
+
         {/* MOBILE BUTTON */}
         <IconButton
           sx={{ display: { xs: "block", md: "none" }, color: "white" }}
@@ -53,7 +62,7 @@ export default function NavBar() {
 
         <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
-        {/* LOGO + TITLE */}
+        {/* LOGO */}
         <Box
           component={Link}
           to="/"
@@ -63,7 +72,6 @@ export default function NavBar() {
             component="img"
             src="/assets/logos/jenkins.png"
             alt="logo"
-            className="logo-animated"
             sx={{
               width: 43,
               height: 43,
@@ -86,30 +94,25 @@ export default function NavBar() {
           </Typography>
         </Box>
 
-        {/* CENTER NAV ITEMS */}
+        {/* NAV BUTTONS */}
         <Stack
           direction="row"
           alignItems="center"
           spacing={3}
-          sx={{
-            display: { xs: "none", md: "flex" },
-            flexGrow: 1,
-            ml: 5,
-          }}
+          sx={{ display: { xs: "none", md: "flex" }, ml: 5 }}
         >
-          <Button className="nav-item" component={Link} to="/" sx={{ color: "white", fontWeight: 600 }}>
+          <Button component={Link} to="/" sx={{ color: "white", fontWeight: 600 }}>
             Home
           </Button>
 
+          {/* COURSE DROPDOWN */}
           <Button
-            className="nav-item"
             sx={{ color: "white", fontWeight: 600 }}
             onClick={(e) => setCourseMenu(e.currentTarget)}
           >
             Courses ▾
           </Button>
 
-          {/* LEVEL MENU */}
           <Menu anchorEl={courseMenu} open={Boolean(courseMenu)} onClose={() => setCourseMenu(null)}>
             {navbarCourses.map((course) => (
               <MenuItem
@@ -125,7 +128,11 @@ export default function NavBar() {
             ))}
           </Menu>
 
-          <Menu anchorEl={toolMenuAnchor} open={Boolean(toolMenuAnchor)} onClose={() => setToolMenuAnchor(null)}>
+          <Menu
+            anchorEl={toolMenuAnchor}
+            open={Boolean(toolMenuAnchor)}
+            onClose={() => setToolMenuAnchor(null)}
+          >
             {tools.map((tool) => (
               <MenuItem key={tool.name} component={Link} to={tool.path}>
                 {tool.icon} &nbsp; {tool.name}
@@ -133,7 +140,7 @@ export default function NavBar() {
             ))}
           </Menu>
 
-          {/* SEARCH BAR ANIMATED */}
+          {/* SEARCH */}
           <Box className="search-focus">
             <SearchBar />
           </Box>
@@ -141,40 +148,30 @@ export default function NavBar() {
 
         {/* RIGHT SECTION */}
         <Stack direction="row" spacing={2} sx={{ display: { xs: "none", md: "flex" } }}>
-          
-          <Button className="nav-item" component={Link} to="/dashboard" sx={{ color: "white", fontWeight: 600 }}>
+          <Button component={Link} to="/dashboard" sx={{ color: "white", fontWeight: 600 }}>
             Dashboard
           </Button>
 
-          <Button className="nav-item" component={Link} to="/admin/login" sx={{ color: "white", fontWeight: 600 }}>
+          <Button component={Link} to="/admin/login" sx={{ color: "white", fontWeight: 600 }}>
             Admin
           </Button>
 
           <Button
             component={Link}
             to="/register"
-            className="gradient-shift"
-            sx={{
-              color: "white",
-              fontWeight: 700,
-              px: 3,
-              borderRadius: 2,
-            }}
+            sx={{ color: "white", fontWeight: 700, px: 3, borderRadius: 2 }}
           >
             Register
           </Button>
 
-          <Button className="nav-item" component={Link} to="/login" sx={{ color: "white", fontWeight: 600 }}>
+          <Button component={Link} to="/login" sx={{ color: "white", fontWeight: 600 }}>
             Login
           </Button>
 
-          {/* THEME TOGGLE ANIMATED */}
+          {/* THEME TOGGLE */}
           <IconButton
-            className="theme-rotate"
             sx={{ color: "white" }}
-            onClick={() =>
-              setVariant(variant === "futuristic" ? "corporate" : "futuristic")
-            }
+            onClick={() => setVariant(variant === "futuristic" ? "corporate" : "futuristic")}
           >
             {variant === "futuristic" ? <LightModeIcon /> : <DarkModeIcon />}
           </IconButton>

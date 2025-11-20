@@ -10,7 +10,6 @@ import {
   Tabs,
   Tab,
   Stack,
-  Chip,
 } from "@mui/material";
 
 import AddCircleOutlineIcon from "@mui/icons-material/AddCircleOutline";
@@ -21,27 +20,26 @@ import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
-// 🔔 Notifications
-import { useNotify } from "../../components/NotificationProvider";
+// 🔥 FIXED NOTIFICATION IMPORT
+import { useNotifications } from "../../contexts/NotificationContext";
 
 export default function AddTest() {
-  const notify = useNotify();
+  const { notify } = useNotifications();
   const nav = useNavigate();
 
   const [tab, setTab] = useState(0);
-
   const [title, setTitle] = useState("");
   const [difficulty, setDifficulty] = useState("");
   const [timeLimit, setTimeLimit] = useState("");
   const [tags, setTags] = useState("");
 
   const [questions, setQuestions] = useState([
-    {
-      text: "",
-      choices: ["", ""],
-      correctIndex: 0,
-    },
+    { text: "", choices: ["", ""], correctIndex: 0 },
   ]);
+
+  // ... rest of component same (no UI changes)
+
+
 
   // -------------------------
   // Question Operations

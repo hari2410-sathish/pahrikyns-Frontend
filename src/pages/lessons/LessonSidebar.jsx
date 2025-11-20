@@ -1,7 +1,8 @@
-// src/components/LessonSidebar.jsx — NEON VERSION 3
+// src/components/lessons/LessonSidebar.jsx
 import React from "react";
 import { Link, useParams } from "react-router-dom";
 import { motion } from "framer-motion";
+
 
 export default function LessonSidebar({ lessons, category, tool }) {
   const { lessonId } = useParams();
